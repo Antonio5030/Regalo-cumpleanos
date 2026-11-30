@@ -49,10 +49,42 @@
         transform: translateY(0);
       }
     }
+    #celebrationLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+    .floating-item {
+      position: absolute;
+      top: -48px;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: floatDown var(--duration, 4.5s) ease-in forwards;
+    }
+    @keyframes floatDown {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.88;
+      }
+      100% {
+        transform: translate3d(var(--drift, 24px), calc(100vh + 80px), 0) rotate(var(--spin, 140deg)) scale(1);
+        opacity: 0;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-petalLight selection:text-inkWarm">
-  <main class="max-w-xl mx-auto px-5 py-10 sm:py-14">
+  <div id="celebrationLayer" aria-hidden="true"></div>
+
+  <main class="relative z-10 max-w-xl mx-auto px-5 py-10 sm:py-14">
     <!-- Hero / Welcome Card -->
     <section class="bg-white border border-borderWarm rounded-3xl p-7 sm:p-9 shadow-sm text-center fade-in">
       <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-petalLight flex items-center justify-center text-sunflowerDeep" aria-hidden="true">
@@ -243,6 +275,7 @@
 
     const openGiftBtn = document.getElementById("openGiftBtn");
     const giftContent = document.getElementById("giftContent");
+    const celebrationLayer = document.getElementById("celebrationLayer");
     const memoryImage = document.getElementById("memoryImage");
     const memoryFallback = document.getElementById("memoryFallback");
     const fallbackTitle = document.getElementById("fallbackTitle");
@@ -253,12 +286,49 @@
     const nextMemoryBtn = document.getElementById("nextMemoryBtn");
     const couponsList = document.getElementById("couponsList");
 
+    const symbols = ["🌻", "💛", "❤️", "🌻", "💕"];
+
+    function spawnFloatingPiece() {
+      const el = document.createElement("span");
+      el.className = "floating-item";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+      const leftPercent = 4 + Math.random() * 92;
+      const sizePx = 18 + Math.random() * 14;
+      const durationSec = 3.8 + Math.random() * 2.4;
+      const driftPx = (Math.random() - 0.5) * 90;
+      const spinDeg = (Math.random() > 0.5 ? 1 : -1) * (90 + Math.random() * 150);
+
+      el.style.left = `${leftPercent}%`;
+      el.style.fontSize = `${sizePx}px`;
+      el.style.setProperty("--duration", `${durationSec}s`);
+      el.style.setProperty("--drift", `${driftPx}px`);
+      el.style.setProperty("--spin", `${spinDeg}deg`);
+
+      celebrationLayer.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, (durationSec + 0.3) * 1000);
+    }
+
+    function launchHeartsAndSunflowers(count = 24, intervalMs = 130) {
+      let spawned = 0;
+      const timer = setInterval(() => {
+        spawnFloatingPiece();
+        spawned += 1;
+        if (spawned >= count) {
+          clearInterval(timer);
+        }
+      }, intervalMs);
+    }
+
     openGiftBtn.addEventListener("click", () => {
       giftContent.classList.remove("hidden");
       giftContent.scrollIntoView({ behavior: "smooth", block: "start" });
       openGiftBtn.textContent = "Letter Opened";
       openGiftBtn.classList.remove("bg-sunflower", "hover:bg-sunflowerDeep");
       openGiftBtn.classList.add("bg-petalLight", "text-inkWarm");
+      launchHeartsAndSunflowers(26, 120);
     });
 
     function handleImageError(img) {
@@ -329,6 +399,7 @@
             claimedCoupons.delete(coupon.id);
           } else {
             claimedCoupons.add(coupon.id);
+            launchHeartsAndSunflowers(8, 110);
           }
           renderCoupons();
         });
