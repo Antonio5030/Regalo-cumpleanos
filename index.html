@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmCream: "#FFFDF7",
+            softSand: "#FBF5E6",
+            sunflower: "#E5A91C",
+            sunflowerDeep: "#C68B0A",
+            petalLight: "#FFF3CC",
+            inkWarm: "#3B3226",
+            inkMuted: "#736553",
+            borderWarm: "#EFE3C2"
+          },
+          fontFamily: {
+            serif: ["Lora", "Georgia", "serif"],
+            sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #3B3226;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .fade-in {
+      animation: fadeInUp 0.45s ease-out both;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-petalLight selection:text-inkWarm">
+  <main class="max-w-xl mx-auto px-5 py-10 sm:py-14">
+    <!-- Hero / Welcome Card -->
+    <section class="bg-white border border-borderWarm rounded-3xl p-7 sm:p-9 shadow-sm text-center fade-in">
+      <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-petalLight flex items-center justify-center text-sunflowerDeep" aria-hidden="true">
+        <svg class="w-8 h-8" viewBox="0 0 100 100" fill="none">
+          <ellipse cx="50" cy="18" rx="7" ry="13" fill="currentColor" />
+          <ellipse cx="50" cy="82" rx="7" ry="13" fill="currentColor" />
+          <ellipse cx="18" cy="50" rx="13" ry="7" fill="currentColor" />
+          <ellipse cx="82" cy="50" rx="13" ry="7" fill="currentColor" />
+          <ellipse cx="27.4" cy="27.4" rx="7" ry="13" transform="rotate(-45 27.4 27.4)" fill="currentColor" />
+          <ellipse cx="72.6" cy="72.6" rx="7" ry="13" transform="rotate(-45 72.6 72.6)" fill="currentColor" />
+          <ellipse cx="72.6" cy="27.4" rx="7" ry="13" transform="rotate(45 72.6 27.4)" fill="currentColor" />
+          <ellipse cx="27.4" cy="72.6" rx="7" ry="13" transform="rotate(45 27.6 72.6)" fill="currentColor" />
+          <circle cx="50" cy="50" r="14" fill="#3B3226" />
+        </svg>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.2em] text-inkMuted mb-2">December 8</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-inkWarm mb-3">
+        Happy Birthday, My Love
+      </h1>
+      <p class="text-sm sm:text-base text-inkMuted leading-relaxed max-w-md mx-auto mb-6">
+        A quiet, warm little corner made just for you — zero pressure, no rush, read only what feels good whenever you want.
+      </p>
+
+      <button
+        id="openGiftBtn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 bg-sunflower hover:bg-sunflowerDeep text-white font-medium px-6 py-3 rounded-full transition-colors cursor-pointer"
+      >
+        <span>Open Your Letter</span>
+      </button>
+    </section>
+
+    <!-- Main Gift Content (Hidden until opened or shown directly) -->
+    <div id="giftContent" class="hidden space-y-8 mt-8">
+      <!-- Letter Section -->
+      <article class="bg-white border border-borderWarm rounded-3xl p-7 sm:p-9 shadow-sm fade-in">
+        <p class="font-serif text-lg font-medium text-inkWarm mb-4">My Love,</p>
+        <div class="space-y-4 text-sm sm:text-base text-inkWarm/90 leading-relaxed">
+          <p>
+            Happy birthday. Today is simply a gentle reminder of how deeply loved you are, just as you are — whether your energy is high, your mind feels loud, or today is a slow, quiet kind of day.
+          </p>
+          <p>
+            You never owe anyone extra effort, a performance, or a rush here. You can pause, close this tab, come back in a week or a month, and nothing here will ever expire or ask anything of you.
+          </p>
+          <p>
+            Thank you for being my safe place and my favorite person. Even across the miles, I am right here in your corner, cheering softly for you every single day.
+          </p>
+        </div>
+        <p class="font-serif italic text-inkMuted mt-6">Always with you.</p>
+      </article>
+
+      <!-- Photo Memories Section -->
+      <section aria-labelledby="memoriesHeading" class="space-y-4 fade-in">
+        <div class="px-1">
+          <h2 id="memoriesHeading" class="font-serif text-2xl font-semibold text-inkWarm">
+            Little Moments With You
+          </h2>
+          <p class="text-sm text-inkMuted mt-1">
+            Tap through at your own pace.
+          </p>
+        </div>
+
+        <div class="bg-white border border-borderWarm rounded-3xl overflow-hidden shadow-sm">
+          <div class="aspect-[4/5] w-full bg-softSand relative overflow-hidden">
+            <img
+              id="memoryImage"
+              src="1000237850.jpg"
+              alt="Beach memory together"
+              class="w-full h-full object-cover transition-opacity duration-300"
+              onerror="handleImageError(this)"
+            />
+            <div
+              id="memoryFallback"
+              class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-softSand text-inkMuted"
+            >
+              <span id="fallbackTitle" class="font-serif text-lg text-inkWarm mb-1">Beach Memory</span>
+              <span id="fallbackFile" class="text-xs opacity-75">1000237850.jpg</span>
+            </div>
+          </div>
+
+          <div class="p-6 text-center">
+            <p id="memoryCaption" class="font-serif italic text-base sm:text-lg text-inkWarm mb-2">
+              “The time I spend by your side is the most beautiful thing I have.”
+            </p>
+            <p id="memoryCounter" class="text-xs text-inkMuted mb-5">1 of 5</p>
+
+            <div class="flex items-center justify-center gap-3">
+              <button
+                id="prevMemoryBtn"
+                type="button"
+                class="px-4 py-2 rounded-full border border-borderWarm text-sm text-inkWarm hover:bg-softSand transition-colors cursor-pointer"
+              >
+                Previous
+              </button>
+              <button
+                id="nextMemoryBtn"
+                type="button"
+                class="px-5 py-2 rounded-full bg-petalLight hover:bg-sunflower/25 text-sm font-medium text-inkWarm transition-colors cursor-pointer"
+              >
+                Next Memory
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Non-Expiring Love Coupons Section -->
+      <section aria-labelledby="couponsHeading" class="space-y-4 fade-in">
+        <div class="px-1">
+          <h2 id="couponsHeading" class="font-serif text-2xl font-semibold text-inkWarm">
+            No-Rush Love Coupons
+          </h2>
+          <p class="text-sm text-inkMuted mt-1">
+            Valid whenever you feel like using them — never expire, no catch.
+          </p>
+        </div>
+
+        <div id="couponsList" class="grid grid-cols-1 gap-3.5"></div>
+      </section>
+
+      <!-- Gentle Closing Note -->
+      <footer class="bg-softSand/80 border border-borderWarm rounded-3xl p-6 text-center fade-in">
+        <p class="font-serif text-base text-inkWarm mb-1">
+          No reply needed today.
+        </p>
+        <p class="text-xs sm:text-sm text-inkMuted">
+          Take a deep breath, grab something cozy, and know how much you mean to me.
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const memories = [
+      {
+        src: "1000237850.jpg",
+        title: "Beach Memory",
+        caption: "“The time I spend by your side is the most beautiful thing I have.”"
+      },
+      {
+        src: "1000237265.jpg",
+        title: "Night Fountain Memory",
+        caption: "“Thank you for being such a bright part of my life.”"
+      },
+      {
+        src: "1000216736.jpg",
+        title: "Together Memory",
+        caption: "“Even on ordinary days, being with you feels like home.”"
+      },
+      {
+        src: "1000041410.jpg",
+        title: "Hammock Rest",
+        caption: "“Here is to slow moments, quiet smiles, and resting easy.”"
+      },
+      {
+        src: "1000041408.jpg",
+        title: "Golden Afternoon",
+        caption: "“Every season with you is worth celebrating.”"
+      }
+    ];
+
+    const coupons = [
+      {
+        id: "c1",
+        title: "Zero-Pressure Day",
+        detail: "No plans, no expectations, no need to explain how you feel. Just gentle company or total space — your call."
+      },
+      {
+        id: "c2",
+        title: "Cozy Call & Quiet Company",
+        detail: "Hop on a call or stay quietly connected while you rest, scroll, or sleep with zero obligation to talk."
+      },
+      {
+        id: "c3",
+        title: "Favorite Snack or Drink Treat",
+        detail: "Redeemable anytime for a sweet treat, drink, or little comfort pick-me-up on me."
+      },
+      {
+        id: "c4",
+        title: "Patient Listening & Reassurance",
+        detail: "Whenever your thoughts feel heavy or scattered, I am here to listen patiently without judgment or rush."
+      }
+    ];
+
+    let currentIndex = 0;
+    const claimedCoupons = new Set();
+
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const giftContent = document.getElementById("giftContent");
+    const memoryImage = document.getElementById("memoryImage");
+    const memoryFallback = document.getElementById("memoryFallback");
+    const fallbackTitle = document.getElementById("fallbackTitle");
+    const fallbackFile = document.getElementById("fallbackFile");
+    const memoryCaption = document.getElementById("memoryCaption");
+    const memoryCounter = document.getElementById("memoryCounter");
+    const prevMemoryBtn = document.getElementById("prevMemoryBtn");
+    const nextMemoryBtn = document.getElementById("nextMemoryBtn");
+    const couponsList = document.getElementById("couponsList");
+
+    openGiftBtn.addEventListener("click", () => {
+      giftContent.classList.remove("hidden");
+      giftContent.scrollIntoView({ behavior: "smooth", block: "start" });
+      openGiftBtn.textContent = "Letter Opened";
+      openGiftBtn.classList.remove("bg-sunflower", "hover:bg-sunflowerDeep");
+      openGiftBtn.classList.add("bg-petalLight", "text-inkWarm");
+    });
+
+    function handleImageError(img) {
+      img.classList.add("hidden");
+      memoryFallback.classList.remove("hidden");
+      memoryFallback.classList.add("flex");
+    }
+
+    function renderMemory(index) {
+      const item = memories[index];
+      memoryFallback.classList.add("hidden");
+      memoryFallback.classList.remove("flex");
+      memoryImage.classList.remove("hidden");
+      memoryImage.alt = item.title;
+      fallbackTitle.textContent = item.title;
+      fallbackFile.textContent = item.src;
+      memoryCaption.textContent = item.caption;
+      memoryCounter.textContent = `${index + 1} of ${memories.length}`;
+      memoryImage.src = item.src;
+    }
+
+    prevMemoryBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + memories.length) % memories.length;
+      renderMemory(currentIndex);
+    });
+
+    nextMemoryBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % memories.length;
+      renderMemory(currentIndex);
+    });
+
+    function renderCoupons() {
+      couponsList.innerHTML = "";
+      coupons.forEach((coupon) => {
+        const isClaimed = claimedCoupons.has(coupon.id);
+        const card = document.createElement("div");
+        card.className =
+          "bg-white border border-borderWarm rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4";
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "space-y-1";
+
+        const badge = document.createElement("span");
+        badge.className =
+          "inline-block text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-petalLight text-inkWarm font-medium";
+        badge.textContent = isClaimed ? "Saved for Later" : "Never Expires";
+
+        const title = document.createElement("h3");
+        title.className = "font-serif text-lg font-medium text-inkWarm";
+        title.textContent = coupon.title;
+
+        const detail = document.createElement("p");
+        detail.className = "text-sm text-inkMuted leading-relaxed";
+        detail.textContent = coupon.detail;
+
+        textWrap.appendChild(badge);
+        textWrap.appendChild(title);
+        textWrap.appendChild(detail);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isClaimed
+          ? "shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-softSand text-inkWarm border border-borderWarm cursor-pointer"
+          : "shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-sunflower hover:bg-sunflowerDeep text-white transition-colors cursor-pointer";
+        btn.textContent = isClaimed ? "Keep Anytime" : "Mark as Saved";
+        btn.addEventListener("click", () => {
+          if (claimedCoupons.has(coupon.id)) {
+            claimedCoupons.delete(coupon.id);
+          } else {
+            claimedCoupons.add(coupon.id);
+          }
+          renderCoupons();
+        });
+
+        card.appendChild(textWrap);
+        card.appendChild(btn);
+        couponsList.appendChild(card);
+      });
+    }
+
+    renderMemory(currentIndex);
+    renderCoupons();
+  </script>
+</body>
+</html>
