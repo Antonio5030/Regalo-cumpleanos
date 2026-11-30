@@ -82,11 +82,11 @@
         transform: translateY(0) scale(0.85);
       }
       20% {
-        opacity: 0.9;
+        opacity: 0.92;
       }
       100% {
         opacity: 0;
-        transform: translateY(-110px) scale(1.1);
+        transform: translateY(-130px) scale(1.12);
       }
     }
 
@@ -94,7 +94,7 @@
       position: fixed;
       pointer-events: none;
       z-index: 50;
-      animation: floatUpSoft 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: floatUpSoft 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Smooth accordion/letter transition */
@@ -116,10 +116,133 @@
   <!-- Main Centered Container -->
   <main class="max-w-xl mx-auto px-5 py-10 sm:py-16">
 
+    <!-- 0. PRE-BIRTHDAY COUNTDOWN WAITING ROOM (Before Dec 8 00:00 America/New_York) -->
+    <section
+      id="countdown-card"
+      class="bg-warmCard rounded-3xl p-7 sm:p-10 text-center shadow-[0_12px_36px_-12px_rgba(47,42,36,0.08)] border border-amber-900/10 transition-all duration-700"
+    >
+      <!-- Minimalist Delicate Sunflower SVG (Tap 5 times if you want to preview early) -->
+      <div
+        id="countdown-sunflower-trigger"
+        class="mx-auto w-20 h-20 mb-5 flex items-center justify-center rounded-full bg-honeyLight/60 cursor-pointer select-none"
+        title="December 8th"
+      >
+        <svg
+          viewBox="0 0 100 100"
+          class="w-14 h-14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g fill="#E5A93B" opacity="0.9">
+            <ellipse cx="50" cy="18" rx="6.5" ry="14" />
+            <ellipse cx="50" cy="82" rx="6.5" ry="14" />
+            <ellipse cx="18" cy="50" rx="14" ry="6.5" />
+            <ellipse cx="82" cy="50" rx="14" ry="6.5" />
+            <ellipse cx="27.5" cy="27.5" rx="6.5" ry="14" transform="rotate(-45 27.5 27.5)" />
+            <ellipse cx="72.5" cy="72.5" rx="6.5" ry="14" transform="rotate(-45 72.5 72.5)" />
+            <ellipse cx="72.5" cy="27.5" rx="6.5" ry="14" transform="rotate(45 72.5 27.5)" />
+            <ellipse cx="27.5" cy="72.5" rx="6.5" ry="14" transform="rotate(45 27.5 72.5)" />
+          </g>
+          <g fill="#F4C55E" opacity="0.85">
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(22.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(67.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(112.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(157.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(202.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(247.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(292.5 50 50)" />
+            <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(337.5 50 50)" />
+          </g>
+          <circle cx="50" cy="50" r="16" fill="#5C4028" />
+          <circle cx="50" cy="50" r="12" fill="#4A321E" />
+          <circle cx="46" cy="46" r="1.5" fill="#D99B26" opacity="0.7" />
+          <circle cx="54" cy="47" r="1.5" fill="#D99B26" opacity="0.7" />
+          <circle cx="50" cy="54" r="1.5" fill="#D99B26" opacity="0.7" />
+        </svg>
+      </div>
+
+      <span class="inline-block text-xs font-medium tracking-widest uppercase text-sage bg-sageLight px-3.5 py-1.5 rounded-full mb-4">
+        Opening December 8th
+      </span>
+
+      <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight leading-snug mb-3">
+        A Little Birthday Surprise Is Waiting for You
+      </h1>
+
+      <p class="text-mutedInk text-sm sm:text-base leading-relaxed max-w-md mx-auto mb-7">
+        No rush at all — your letter, memories, and coupons will unlock on December 8th. Enjoy a gentle countdown until your day arrives.
+      </p>
+
+      <!-- Calm Countdown Timer Grid -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 max-w-md mx-auto mb-7" aria-live="polite">
+        <div class="bg-sand/80 border border-amber-900/10 rounded-2xl py-3.5 px-2">
+          <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-semibold text-ink">00</span>
+          <span class="block text-[11px] uppercase tracking-wider text-mutedInk mt-1">Days</span>
+        </div>
+        <div class="bg-sand/80 border border-amber-900/10 rounded-2xl py-3.5 px-2">
+          <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-semibold text-ink">00</span>
+          <span class="block text-[11px] uppercase tracking-wider text-mutedInk mt-1">Hours</span>
+        </div>
+        <div class="bg-sand/80 border border-amber-900/10 rounded-2xl py-3.5 px-2">
+          <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-semibold text-ink">00</span>
+          <span class="block text-[11px] uppercase tracking-wider text-mutedInk mt-1">Minutes</span>
+        </div>
+        <div class="bg-sand/80 border border-amber-900/10 rounded-2xl py-3.5 px-2">
+          <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-semibold text-ink">00</span>
+          <span class="block text-[11px] uppercase tracking-wider text-mutedInk mt-1">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Two Sneak-Peek Photos of You Two (Without Letter or Coupons) -->
+      <div class="grid grid-cols-2 gap-3.5 max-w-md mx-auto mb-7 text-left">
+        <div class="bg-white p-2.5 pb-3.5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <div class="aspect-square rounded-xl overflow-hidden bg-sand">
+            <img
+              id="teaser-photo-1"
+              src="1000237850.jpg"
+              alt="Us together"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-serif italic text-xs text-mutedInk text-center mt-2.5">
+            Counting down to my favorite person
+          </p>
+        </div>
+
+        <div class="bg-white p-2.5 pb-3.5 rounded-2xl border border-amber-900/10 shadow-sm">
+          <div class="aspect-square rounded-xl overflow-hidden bg-sand">
+            <img
+              id="teaser-photo-2"
+              src="1000041410.jpg"
+              alt="Us relaxing together"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-serif italic text-xs text-mutedInk text-center mt-2.5">
+            December 8th • Washington, D.C. time
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="waiting-heart-btn"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-sageLight hover:bg-sage/20 text-ink font-medium text-sm transition-all duration-300 cursor-pointer border border-sage/25"
+      >
+        <span>Send a little heart while waiting</span>
+        <span aria-hidden="true">🌻</span>
+      </button>
+
+      <p id="waiting-heart-feedback" class="text-xs text-sage font-medium mt-3 h-4 opacity-0 transition-opacity duration-500">
+        Sent right across the miles 💛
+      </p>
+    </section>
+
     <!-- 1. CALM WELCOME SCREEN (HERO / ENVELOPE CARD) -->
     <section
       id="welcome-card"
-      class="bg-warmCard rounded-3xl p-8 sm:p-11 text-center shadow-[0_12px_36px_-12px_rgba(47,42,36,0.08)] border border-amber-900/10 transition-all duration-700"
+      class="hidden bg-warmCard rounded-3xl p-8 sm:p-11 text-center shadow-[0_12px_36px_-12px_rgba(47,42,36,0.08)] border border-amber-900/10 transition-all duration-700"
     >
       <!-- Minimalist Delicate Sunflower SVG -->
       <div class="mx-auto w-20 h-20 mb-6 flex items-center justify-center rounded-full bg-honeyLight/60">
@@ -373,6 +496,106 @@
 
   <script>
     // =========================================================================
+    // 0. COUNTDOWN TARGET: DECEMBER 8 AT 00:00 (LANHAM, MD / WASHINGTON, D.C.)
+    // =========================================================================
+    const TARGET_TIMEZONE = "America/New_York";
+
+    function getTargetBirthdayMillis(nowDate = new Date()) {
+      const tzFormatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: TARGET_TIMEZONE,
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+      });
+      const parts = tzFormatter.formatToParts(nowDate);
+      const currentYear = Number(parts.find((p) => p.type === "year").value);
+      const currentMonth = Number(parts.find((p) => p.type === "month").value);
+      const currentDay = Number(parts.find((p) => p.type === "day").value);
+
+      // If we are already past December 8 in Washington, D.C., target next year's Dec 8;
+      // otherwise target this year's Dec 8 at 00:00:00 America/New_York.
+      let targetYear = currentYear;
+      if (currentMonth > 12 || (currentMonth === 12 && currentDay > 8)) {
+        targetYear = currentYear + 1;
+      }
+
+      // Compute exact UTC timestamp corresponding to Dec 8, targetYear 00:00:00 in America/New_York
+      // EST is UTC-5 (-05:00) and EDT is UTC-4 (-04:00). We check the formatted hour in America/New_York.
+      const baseUtc = Date.UTC(targetYear, 11, 8, 5, 0, 0); // 00:00 EST in UTC
+      const nyHourFormatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: TARGET_TIMEZONE,
+        hour: "2-digit",
+        hour12: false,
+      });
+      const nyHourAtBase = Number(nyHourFormatter.format(new Date(baseUtc)));
+      // If America/New_York is in EDT (-04:00), 05:00 UTC is 01:00 EDT, so subtract 1 hour -> 04:00 UTC.
+      const offsetAdjustmentMs = (nyHourAtBase % 24) * 3600 * 1000;
+      return baseUtc - offsetAdjustmentMs;
+    }
+
+    const birthdayTargetMs = getTargetBirthdayMillis();
+    const urlParams = new URLSearchParams(window.location.search);
+    let forceUnlocked = urlParams.get("preview") === "1" || urlParams.get("unlock") === "1";
+
+    const countdownCard = document.getElementById("countdown-card");
+    const welcomeCard = document.getElementById("welcome-card");
+    const cdDays = document.getElementById("cd-days");
+    const cdHours = document.getElementById("cd-hours");
+    const cdMinutes = document.getElementById("cd-minutes");
+    const cdSeconds = document.getElementById("cd-seconds");
+
+    function showBirthdayExperience() {
+      countdownCard.classList.add("hidden");
+      welcomeCard.classList.remove("hidden");
+    }
+
+    function updateCountdown() {
+      const remainingMs = birthdayTargetMs - Date.now();
+      if (forceUnlocked || remainingMs <= 0) {
+        showBirthdayExperience();
+        return false;
+      }
+
+      const totalSeconds = Math.floor(remainingMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      cdDays.textContent = String(days).padStart(2, "0");
+      cdHours.textContent = String(hours).padStart(2, "0");
+      cdMinutes.textContent = String(minutes).padStart(2, "0");
+      cdSeconds.textContent = String(seconds).padStart(2, "0");
+      return true;
+    }
+
+    // Secret 5-tap unlock on the waiting sunflower for personal testing
+    let secretTaps = 0;
+    let secretTapTimer = null;
+    const countdownSunflowerTrigger = document.getElementById("countdown-sunflower-trigger");
+    countdownSunflowerTrigger.addEventListener("click", () => {
+      secretTaps += 1;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => {
+        secretTaps = 0;
+      }, 1500);
+      if (secretTaps >= 5) {
+        forceUnlocked = true;
+        showBirthdayExperience();
+      }
+    });
+
+    const hasActiveCountdown = updateCountdown();
+    if (hasActiveCountdown) {
+      const cdInterval = setInterval(() => {
+        const stillCounting = updateCountdown();
+        if (!stillCounting) {
+          clearInterval(cdInterval);
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
     // 1. MEMORIES DATA (5 Uploaded Photos + Exact English Captions)
     // =========================================================================
     const memories = [
@@ -450,13 +673,47 @@
       imgElement.alt = item.alt;
     }
 
+    // Apply graceful fallback on the waiting room teaser photos too
+    applyImageWithFallback(document.getElementById("teaser-photo-1"), memories[0]);
+    applyImageWithFallback(document.getElementById("teaser-photo-2"), memories[3]);
+
     // =========================================================================
-    // 4. WELCOME SCREEN REVEAL LOGIC
+    // 4. FLOATING HEARTS & SUNFLOWERS HELPER
+    // =========================================================================
+    function spawnFloatingBurst(originRect, tokens = ["💛", "🌻", "✨", "🤍", "🌻"], count = 7) {
+      for (let i = 0; i < count; i++) {
+        const symbol = tokens[i % tokens.length];
+        const span = document.createElement("span");
+        span.textContent = symbol;
+        span.className = "floating-token text-xl select-none";
+        const spread = Math.min(window.innerWidth * 0.65, 220);
+        const offsetX = (Math.random() - 0.5) * spread;
+        const baseLeft = originRect
+          ? originRect.left + originRect.width / 2
+          : window.innerWidth / 2;
+        const baseTop = originRect ? originRect.top - 6 : window.innerHeight * 0.65;
+
+        span.style.left = `${baseLeft + offsetX}px`;
+        span.style.top = `${baseTop}px`;
+        span.style.animationDelay = `${i * 0.11}s`;
+        document.body.appendChild(span);
+
+        setTimeout(() => {
+          span.remove();
+        }, 2700);
+      }
+    }
+
+    // =========================================================================
+    // 5. WELCOME SCREEN REVEAL LOGIC + HEARTS & SUNFLOWERS
     // =========================================================================
     const openGiftBtn = document.getElementById("open-gift-btn");
     const giftSections = document.getElementById("gift-sections");
 
     openGiftBtn.addEventListener("click", () => {
+      const btnRect = openGiftBtn.getBoundingClientRect();
+      spawnFloatingBurst(btnRect, ["💛", "🌻", "💕", "🌻", "✨"], 14);
+
       openGiftBtn.innerHTML = `<span>Your Gift is Open</span> <span>🌻</span>`;
       openGiftBtn.classList.remove("bg-honey", "hover:bg-honeyDark");
       openGiftBtn.classList.add("bg-sage", "hover:bg-sage");
@@ -478,7 +735,7 @@
     });
 
     // =========================================================================
-    // 5. EXPANDABLE LETTER TOGGLE
+    // 6. EXPANDABLE LETTER TOGGLE
     // =========================================================================
     const toggleLetterBtn = document.getElementById("toggle-letter-btn");
     const letterBody = document.getElementById("letter-body");
@@ -496,7 +753,7 @@
     });
 
     // =========================================================================
-    // 6. OUR MOMENTS CAROUSEL & ALL-PHOTOS VIEW
+    // 7. OUR MOMENTS CAROUSEL & ALL-PHOTOS VIEW
     // =========================================================================
     let currentPhotoIndex = 0;
     let isGridMode = false;
@@ -624,7 +881,7 @@
     buildGridView();
 
     // =========================================================================
-    // 7. INTERACTIVE NO-EXPIRATION COUPONS
+    // 8. INTERACTIVE NO-EXPIRATION COUPONS
     // =========================================================================
     const couponsList = document.getElementById("coupons-list");
     const savedCoupons = new Set();
@@ -673,6 +930,7 @@
             savedCoupons.delete(coupon.id);
           } else {
             savedCoupons.add(coupon.id);
+            spawnFloatingBurst(card.getBoundingClientRect(), ["💛", "🌻", "✨"], 6);
           }
           renderCoupons();
         });
@@ -684,34 +942,23 @@
     renderCoupons();
 
     // =========================================================================
-    // 8. SOOTHING FLOATING HEART / SUNFLOWER PULSE ON FOOTER BUTTON
+    // 9. SOOTHING FLOATING HEART / SUNFLOWER PULSE ON BUTTONS
     // =========================================================================
+    const waitingHeartBtn = document.getElementById("waiting-heart-btn");
+    const waitingHeartFeedback = document.getElementById("waiting-heart-feedback");
+    waitingHeartBtn.addEventListener("click", () => {
+      waitingHeartFeedback.classList.remove("opacity-0");
+      waitingHeartFeedback.classList.add("opacity-100");
+      spawnFloatingBurst(waitingHeartBtn.getBoundingClientRect(), ["💛", "🌻", "✨", "🤍", "🌻"], 6);
+    });
+
     const sendHeartBtn = document.getElementById("send-heart-btn");
     const heartFeedback = document.getElementById("heart-feedback");
 
-    sendHeartBtn.addEventListener("click", (e) => {
-      // Show warm confirmation text
+    sendHeartBtn.addEventListener("click", () => {
       heartFeedback.classList.remove("opacity-0");
       heartFeedback.classList.add("opacity-100");
-
-      // Spawn 5 gentle floating symbols around the button
-      const rect = sendHeartBtn.getBoundingClientRect();
-      const tokens = ["💛", "🌻", "✨", "🤍", "🌻"];
-
-      tokens.forEach((symbol, i) => {
-        const span = document.createElement("span");
-        span.textContent = symbol;
-        span.className = "floating-token text-xl select-none";
-        const offsetX = (i - 2) * 34 + (Math.random() * 14 - 7);
-        span.style.left = `${rect.left + rect.width / 2 + offsetX}px`;
-        span.style.top = `${rect.top - 6}px`;
-        span.style.animationDelay = `${i * 0.12}s`;
-        document.body.appendChild(span);
-
-        setTimeout(() => {
-          span.remove();
-        }, 2600);
-      });
+      spawnFloatingBurst(sendHeartBtn.getBoundingClientRect(), ["💛", "🌻", "✨", "🤍", "🌻"], 7);
     });
   </script>
 </body>
