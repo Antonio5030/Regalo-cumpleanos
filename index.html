@@ -8,7 +8,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Lora (warm headings) & Plus Jakarta Sans (clean, accessible body) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -42,7 +42,6 @@
   </script>
 
   <style>
-    /* Base smooth, sensory-friendly styling */
     body {
       background-color: #FDFBF7;
       color: #2F2A24;
@@ -51,7 +50,6 @@
       overflow-x: hidden;
     }
 
-    /* Gentle fade-in transition without jarring jumps */
     .gentle-reveal {
       opacity: 0;
       transform: translateY(14px);
@@ -64,7 +62,6 @@
       transform: translateY(0);
     }
 
-    /* Polaroid frame tactile shadow */
     .polaroid-frame {
       background: #FFFFFF;
       padding: 14px 14px 24px 14px;
@@ -75,7 +72,6 @@
       transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
 
-    /* Soft floating heart/sunflower particle animation */
     @keyframes floatUpSoft {
       0% {
         opacity: 0;
@@ -97,7 +93,6 @@
       animation: floatUpSoft 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Smooth accordion/letter transition */
     .letter-content {
       display: grid;
       grid-template-rows: 0fr;
@@ -113,27 +108,19 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-honeyLight selection:text-ink">
 
-  <!-- Main Centered Container -->
   <main class="max-w-xl mx-auto px-5 py-10 sm:py-16">
 
-    <!-- 0. PRE-BIRTHDAY COUNTDOWN WAITING ROOM (Before Dec 8 00:00 America/New_York) -->
+    <!-- 0. PRE-BIRTHDAY COUNTDOWN WAITING ROOM -->
     <section
       id="countdown-card"
       class="bg-warmCard rounded-3xl p-7 sm:p-10 text-center shadow-[0_12px_36px_-12px_rgba(47,42,36,0.08)] border border-amber-900/10 transition-all duration-700"
     >
-      <!-- Minimalist Delicate Sunflower SVG (Tap 5 times if you want to preview early) -->
       <div
         id="countdown-sunflower-trigger"
         class="mx-auto w-20 h-20 mb-5 flex items-center justify-center rounded-full bg-honeyLight/60 cursor-pointer select-none"
         title="December 8th"
       >
-        <svg
-          viewBox="0 0 100 100"
-          class="w-14 h-14"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 100 100" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g fill="#E5A93B" opacity="0.9">
             <ellipse cx="50" cy="18" rx="6.5" ry="14" />
             <ellipse cx="50" cy="82" rx="6.5" ry="14" />
@@ -194,14 +181,14 @@
         </div>
       </div>
 
-      <!-- Two Sneak-Peek Photos of You Two (Without Letter or Coupons) -->
+      <!-- Two Sneak-Peek Surprise Photos -->
       <div class="grid grid-cols-2 gap-3.5 max-w-md mx-auto mb-7 text-left">
         <div class="bg-white p-2.5 pb-3.5 rounded-2xl border border-amber-900/10 shadow-sm">
           <div class="aspect-square rounded-xl overflow-hidden bg-sand">
             <img
               id="teaser-photo-1"
-              src="1000237850.jpg"
-              alt="Us together"
+              src="sorpresa1.jpg"
+              alt="Surprise moment 1"
               class="w-full h-full object-cover"
             />
           </div>
@@ -214,8 +201,8 @@
           <div class="aspect-square rounded-xl overflow-hidden bg-sand">
             <img
               id="teaser-photo-2"
-              src="1000041410.jpg"
-              alt="Us relaxing together"
+              src="sorpresa2.jpg"
+              alt="Surprise moment 2"
               class="w-full h-full object-cover"
             />
           </div>
@@ -244,16 +231,8 @@
       id="welcome-card"
       class="hidden bg-warmCard rounded-3xl p-8 sm:p-11 text-center shadow-[0_12px_36px_-12px_rgba(47,42,36,0.08)] border border-amber-900/10 transition-all duration-700"
     >
-      <!-- Minimalist Delicate Sunflower SVG -->
       <div class="mx-auto w-20 h-20 mb-6 flex items-center justify-center rounded-full bg-honeyLight/60">
-        <svg
-          viewBox="0 0 100 100"
-          class="w-14 h-14"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <!-- Outer soft petals -->
+        <svg viewBox="0 0 100 100" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g fill="#E5A93B" opacity="0.9">
             <ellipse cx="50" cy="18" rx="6.5" ry="14" />
             <ellipse cx="50" cy="82" rx="6.5" ry="14" />
@@ -264,7 +243,6 @@
             <ellipse cx="72.5" cy="27.5" rx="6.5" ry="14" transform="rotate(45 72.5 27.5)" />
             <ellipse cx="27.5" cy="72.5" rx="6.5" ry="14" transform="rotate(45 27.5 72.5)" />
           </g>
-          <!-- Inner warm petals -->
           <g fill="#F4C55E" opacity="0.85">
             <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(22.5 50 50)" />
             <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(67.5 50 50)" />
@@ -275,7 +253,6 @@
             <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(292.5 50 50)" />
             <ellipse cx="50" cy="22" rx="5" ry="11" transform="rotate(337.5 50 50)" />
           </g>
-          <!-- Sunflower center -->
           <circle cx="50" cy="50" r="16" fill="#5C4028" />
           <circle cx="50" cy="50" r="12" fill="#4A321E" />
           <circle cx="46" cy="46" r="1.5" fill="#D99B26" opacity="0.7" />
@@ -311,13 +288,12 @@
     <!-- REVEALED CONTENT WRAPPER -->
     <div id="gift-sections" class="hidden space-y-12 mt-12">
 
-      <!-- 2. INTERACTIVE SECTION 1: A LETTER FOR YOU -->
+      <!-- 2. A LETTER FOR YOU -->
       <section class="gentle-reveal">
         <div class="bg-warmCard rounded-3xl p-6 sm:p-9 shadow-[0_10px_30px_-10px_rgba(47,42,36,0.06)] border border-amber-900/10">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-2xl bg-honeyLight flex items-center justify-center text-honeyDark shrink-0">
-                <!-- Envelope Icon -->
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -342,7 +318,6 @@
             </button>
           </div>
 
-          <!-- Expandable Letter Body (Open by default once gift is opened for effortless reading, toggleable anytime) -->
           <div id="letter-body" class="letter-content open">
             <div class="letter-inner">
               <div class="pt-6 mt-6 border-t border-amber-900/10 space-y-4 text-ink/90 text-base sm:text-[17px] leading-[1.8]">
@@ -358,7 +333,7 @@
         </div>
       </section>
 
-      <!-- 3. INTERACTIVE SECTION 2: OUR MOMENTS (POLAROID CAROUSEL & GRID) -->
+      <!-- 3. OUR MOMENTS -->
       <section class="gentle-reveal">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-5 px-1">
           <div>
@@ -370,7 +345,6 @@
             </p>
           </div>
 
-          <!-- Calm View Mode Toggle (One-by-one vs All) -->
           <button
             id="toggle-gallery-mode"
             type="button"
@@ -380,7 +354,6 @@
           </button>
         </div>
 
-        <!-- Single Polaroid Focus View (Default: zero visual clutter) -->
         <div id="carousel-view">
           <div class="polaroid-frame">
             <div class="relative w-full aspect-[4/4] sm:aspect-[4/3] rounded-xl overflow-hidden bg-sand flex items-center justify-center">
@@ -403,7 +376,6 @@
             </div>
           </div>
 
-          <!-- Gentle Navigation Controls -->
           <div class="flex items-center justify-between gap-4 mt-5 px-1">
             <button
               id="prev-photo-btn"
@@ -416,7 +388,6 @@
               <span>Previous</span>
             </button>
 
-            <!-- Dot Indicators -->
             <div id="carousel-dots" class="flex items-center gap-2" role="tablist" aria-label="Memory slides"></div>
 
             <button
@@ -432,11 +403,10 @@
           </div>
         </div>
 
-        <!-- All Photos Stacked Polaroid View (Hidden until toggled) -->
         <div id="grid-view" class="hidden space-y-6"></div>
       </section>
 
-      <!-- 4. INTERACTIVE SECTION 3: NO-EXPIRATION LOVE COUPONS -->
+      <!-- 4. NO-EXPIRATION LOVE COUPONS -->
       <section class="gentle-reveal">
         <div class="mb-5 px-1">
           <h2 class="font-serif text-2xl sm:text-[26px] font-medium text-ink">
@@ -447,15 +417,12 @@
           </p>
         </div>
 
-        <div id="coupons-list" class="grid grid-cols-1 gap-4">
-          <!-- Coupons injected cleanly via JS -->
-        </div>
+        <div id="coupons-list" class="grid grid-cols-1 gap-4"></div>
       </section>
 
-      <!-- 5. CALM ZERO-PRESSURE FOOTER -->
+      <!-- 5. FOOTER -->
       <footer class="gentle-reveal pt-2 pb-8">
         <div class="bg-warmCard rounded-3xl p-7 sm:p-9 text-center border border-amber-900/10 shadow-[0_10px_30px_-10px_rgba(47,42,36,0.06)]">
-          <!-- Small Sunflower Accent -->
           <div class="mx-auto w-11 h-11 mb-4 rounded-full bg-honeyLight/70 flex items-center justify-center">
             <svg viewBox="0 0 100 100" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g fill="#E5A93B">
@@ -495,9 +462,6 @@
   </main>
 
   <script>
-    // =========================================================================
-    // 0. COUNTDOWN TARGET: DECEMBER 8 AT 00:00 (LANHAM, MD / WASHINGTON, D.C.)
-    // =========================================================================
     const TARGET_TIMEZONE = "America/New_York";
 
     function getTargetBirthdayMillis(nowDate = new Date()) {
@@ -512,23 +476,18 @@
       const currentMonth = Number(parts.find((p) => p.type === "month").value);
       const currentDay = Number(parts.find((p) => p.type === "day").value);
 
-      // If we are already past December 8 in Washington, D.C., target next year's Dec 8;
-      // otherwise target this year's Dec 8 at 00:00:00 America/New_York.
       let targetYear = currentYear;
       if (currentMonth > 12 || (currentMonth === 12 && currentDay > 8)) {
         targetYear = currentYear + 1;
       }
 
-      // Compute exact UTC timestamp corresponding to Dec 8, targetYear 00:00:00 in America/New_York
-      // EST is UTC-5 (-05:00) and EDT is UTC-4 (-04:00). We check the formatted hour in America/New_York.
-      const baseUtc = Date.UTC(targetYear, 11, 8, 5, 0, 0); // 00:00 EST in UTC
+      const baseUtc = Date.UTC(targetYear, 11, 8, 5, 0, 0);
       const nyHourFormatter = new Intl.DateTimeFormat("en-US", {
         timeZone: TARGET_TIMEZONE,
         hour: "2-digit",
         hour12: false,
       });
       const nyHourAtBase = Number(nyHourFormatter.format(new Date(baseUtc)));
-      // If America/New_York is in EDT (-04:00), 05:00 UTC is 01:00 EDT, so subtract 1 hour -> 04:00 UTC.
       const offsetAdjustmentMs = (nyHourAtBase % 24) * 3600 * 1000;
       return baseUtc - offsetAdjustmentMs;
     }
@@ -569,7 +528,6 @@
       return true;
     }
 
-    // Secret 5-tap unlock on the waiting sunflower for personal testing
     let secretTaps = 0;
     let secretTapTimer = null;
     const countdownSunflowerTrigger = document.getElementById("countdown-sunflower-trigger");
@@ -595,9 +553,6 @@
       }, 1000);
     }
 
-    // =========================================================================
-    // 1. MEMORIES DATA (5 Uploaded Photos + Exact English Captions)
-    // =========================================================================
     const memories = [
       {
         src: "1000237850.jpg",
@@ -631,9 +586,6 @@
       }
     ];
 
-    // =========================================================================
-    // 2. NO-EXPIRATION COUPONS DATA
-    // =========================================================================
     const coupons = [
       {
         id: "discord-movie",
@@ -661,9 +613,6 @@
       }
     ];
 
-    // =========================================================================
-    // 3. HELPER: GRACEFUL IMAGE LOADING WITH FALLBACK
-    // =========================================================================
     function applyImageWithFallback(imgElement, item) {
       imgElement.onerror = function () {
         this.onerror = null;
@@ -673,13 +622,17 @@
       imgElement.alt = item.alt;
     }
 
-    // Apply graceful fallback on the waiting room teaser photos too
-    applyImageWithFallback(document.getElementById("teaser-photo-1"), memories[0]);
-    applyImageWithFallback(document.getElementById("teaser-photo-2"), memories[3]);
+    applyImageWithFallback(document.getElementById("teaser-photo-1"), {
+      src: "sorpresa1.jpg",
+      alt: "Surprise moment 1",
+      fallbackLabel: "Surprise Photo 1"
+    });
+    applyImageWithFallback(document.getElementById("teaser-photo-2"), {
+      src: "sorpresa2.jpg",
+      alt: "Surprise moment 2",
+      fallbackLabel: "Surprise Photo 2"
+    });
 
-    // =========================================================================
-    // 4. FLOATING HEARTS & SUNFLOWERS HELPER
-    // =========================================================================
     function spawnFloatingBurst(originRect, tokens = ["💛", "🌻", "✨", "🤍", "🌻"], count = 7) {
       for (let i = 0; i < count; i++) {
         const symbol = tokens[i % tokens.length];
@@ -704,9 +657,6 @@
       }
     }
 
-    // =========================================================================
-    // 5. WELCOME SCREEN REVEAL LOGIC + HEARTS & SUNFLOWERS
-    // =========================================================================
     const openGiftBtn = document.getElementById("open-gift-btn");
     const giftSections = document.getElementById("gift-sections");
 
@@ -720,7 +670,6 @@
 
       giftSections.classList.remove("hidden");
 
-      // Stagger gentle fade-in for each section
       const reveals = giftSections.querySelectorAll(".gentle-reveal");
       reveals.forEach((el, index) => {
         setTimeout(() => {
@@ -728,15 +677,11 @@
         }, 120 * (index + 1));
       });
 
-      // Smoothly scroll slightly down to invite reading without jarring jump
       setTimeout(() => {
         giftSections.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 250);
     });
 
-    // =========================================================================
-    // 6. EXPANDABLE LETTER TOGGLE
-    // =========================================================================
     const toggleLetterBtn = document.getElementById("toggle-letter-btn");
     const letterBody = document.getElementById("letter-body");
     const letterHint = document.getElementById("letter-hint");
@@ -752,9 +697,6 @@
         : "Tap to read whenever you're ready";
     });
 
-    // =========================================================================
-    // 7. OUR MOMENTS CAROUSEL & ALL-PHOTOS VIEW
-    // =========================================================================
     let currentPhotoIndex = 0;
     let isGridMode = false;
 
@@ -779,7 +721,6 @@
         carouselImg.style.opacity = "1";
       }, 160);
 
-      // Update dot indicators
       carouselDots.innerHTML = "";
       memories.forEach((_, dotIdx) => {
         const dot = document.createElement("button");
@@ -836,7 +777,6 @@
       renderCarousel(currentPhotoIndex);
     });
 
-    // Touch swipe support for mobile Polaroid card
     let touchStartX = 0;
     carouselView.addEventListener(
       "touchstart",
@@ -876,13 +816,9 @@
       }
     });
 
-    // Initialize gallery
     renderCarousel(0);
     buildGridView();
 
-    // =========================================================================
-    // 8. INTERACTIVE NO-EXPIRATION COUPONS
-    // =========================================================================
     const couponsList = document.getElementById("coupons-list");
     const savedCoupons = new Set();
 
@@ -941,9 +877,6 @@
 
     renderCoupons();
 
-    // =========================================================================
-    // 9. SOOTHING FLOATING HEART / SUNFLOWER PULSE ON BUTTONS
-    // =========================================================================
     const waitingHeartBtn = document.getElementById("waiting-heart-btn");
     const waitingHeartFeedback = document.getElementById("waiting-heart-feedback");
     waitingHeartBtn.addEventListener("click", () => {
